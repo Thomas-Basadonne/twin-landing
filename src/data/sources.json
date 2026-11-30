@@ -1,0 +1,440 @@
+{
+ "files": [
+  {
+   "path": "magento/app/code/Acme/TwinDiscovery/Api/CatalogInterface.php",
+   "lines": [
+    "<?php",
+    "",
+    "namespace Acme\\TwinDiscovery\\Api;",
+    "",
+    "interface CatalogInterface",
+    "{",
+    "    public function get(string $sku): array;",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinDiscovery/Model/Catalog.php",
+   "lines": [
+    "<?php",
+    "",
+    "namespace Acme\\TwinDiscovery\\Model;",
+    "",
+    "use Acme\\TwinDiscovery\\Api\\CatalogInterface;",
+    "",
+    "final class Catalog implements CatalogInterface",
+    "{",
+    "    public function __construct(private CatalogReader $reader)",
+    "    {",
+    "    }",
+    "",
+    "    public function get(string $sku): array",
+    "    {",
+    "        return $this->reader->read($sku);",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinDiscovery/Model/CatalogReader.php",
+   "lines": [
+    "<?php",
+    "",
+    "namespace Acme\\TwinDiscovery\\Model;",
+    "",
+    "final class CatalogReader",
+    "{",
+    "    public function read(string $sku): array",
+    "    {",
+    "        return [\"sku\" => $sku];",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinDiscovery/Model/Resolver/Catalog.php",
+   "lines": [
+    "<?php",
+    "",
+    "namespace Acme\\TwinDiscovery\\Model\\Resolver;",
+    "",
+    "use Acme\\TwinDiscovery\\Api\\CatalogInterface;",
+    "",
+    "final class Catalog",
+    "{",
+    "    public function __construct(private CatalogInterface $catalog)",
+    "    {",
+    "    }",
+    "",
+    "    public function resolve(array $args): array",
+    "    {",
+    "        return $this->catalog->get((string) $args[\"sku\"]);",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinDiscovery/Observer/CatalogSave.php",
+   "lines": [
+    "<?php",
+    "",
+    "namespace Acme\\TwinDiscovery\\Observer;",
+    "",
+    "final class CatalogSave",
+    "{",
+    "    public function execute(object $observer): void",
+    "    {",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinDiscovery/Plugin/CatalogPlugin.php",
+   "lines": [
+    "<?php",
+    "",
+    "namespace Acme\\TwinDiscovery\\Plugin;",
+    "",
+    "use Acme\\TwinDiscovery\\Model\\Catalog;",
+    "",
+    "final class CatalogPlugin",
+    "{",
+    "    public function afterGet(Catalog $subject, array $result): array",
+    "    {",
+    "        return $result;",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinDiscovery/Plugin/DisabledPlugin.php",
+   "lines": [
+    "<?php",
+    "",
+    "namespace Acme\\TwinDiscovery\\Plugin;",
+    "",
+    "final class DisabledPlugin",
+    "{",
+    "    public function beforeGet(object $subject, string $sku): array",
+    "    {",
+    "        return [$sku];",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinDiscovery/etc/di.xml",
+   "lines": [
+    "<?xml version=\"1.0\"?>",
+    "<config xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"urn:magento:framework:ObjectManager/etc/config.xsd\">",
+    "    <preference for=\"Acme\\TwinDiscovery\\Api\\CatalogInterface\" type=\"Acme\\TwinDiscovery\\Model\\Catalog\"/>",
+    "    <preference for=\"Acme\\TwinDiscovery\\Api\\LegacyInterface\" type=\"Acme\\External\\LegacyAdapter\"/>",
+    "    <virtualType name=\"Acme\\TwinDiscovery\\Model\\CatalogVirtual\" type=\"Acme\\TwinDiscovery\\Model\\Catalog\">",
+    "        <arguments>",
+    "            <argument name=\"storeId\" xsi:type=\"string\">default</argument>",
+    "        </arguments>",
+    "    </virtualType>",
+    "    <type name=\"Acme\\TwinDiscovery\\Model\\Catalog\">",
+    "        <plugin name=\"acme_catalog_after_get\" type=\"Acme\\TwinDiscovery\\Plugin\\CatalogPlugin\" sortOrder=\"20\"/>",
+    "        <plugin name=\"acme_catalog_disabled\" type=\"Acme\\TwinDiscovery\\Plugin\\DisabledPlugin\" disabled=\"true\"/>",
+    "        <arguments>",
+    "            <argument name=\"reader\" xsi:type=\"object\">Acme\\TwinDiscovery\\Model\\CatalogReader</argument>",
+    "            <argument name=\"flags\" xsi:type=\"array\">",
+    "                <item name=\"cached\" xsi:type=\"boolean\">true</item>",
+    "            </argument>",
+    "        </arguments>",
+    "    </type>",
+    "</config>"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinDiscovery/etc/events.xml",
+   "lines": [
+    "<?xml version=\"1.0\"?>",
+    "<config xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"urn:magento:framework:Event/etc/events.xsd\">",
+    "    <event name=\"catalog_product_save_after\">",
+    "        <observer name=\"acme_catalog_observer\" instance=\"Acme\\TwinDiscovery\\Observer\\CatalogSave\"/>",
+    "    </event>",
+    "    <event name=\"acme_order_placed\">",
+    "        <observer name=\"acme_order_observer\" instance=\"Acme\\External\\OrderNotifier\"/>",
+    "    </event>",
+    "</config>"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinDiscovery/etc/module.xml",
+   "lines": [
+    "<?xml version=\"1.0\"?>",
+    "<config xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"urn:magento:framework:Module/etc/module.xsd\">",
+    "    <module name=\"Acme_TwinDiscovery\" setup_version=\"1.4.0\"/>",
+    "</config>"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinDiscovery/etc/schema.graphqls",
+   "lines": [
+    "type Query {",
+    "    acmeCatalog(sku: String!): AcmeCatalog @resolver(class: \"Acme\\\\TwinDiscovery\\\\Model\\\\Resolver\\\\Catalog\")",
+    "    acmeCatalogLegacy(sku: String!): AcmeCatalog",
+    "}",
+    "",
+    "type AcmeCatalog {",
+    "    sku: String!",
+    "    name: String",
+    "    items: [AcmeCatalogItem]",
+    "}",
+    "",
+    "type AcmeCatalogItem {",
+    "    id: Int!",
+    "    label: String",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinDiscovery/etc/webapi.xml",
+   "lines": [
+    "<?xml version=\"1.0\"?>",
+    "<routes xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"urn:magento:module:Magento_Webapi:etc/webapi.xsd\">",
+    "    <route url=\"/V1/acme/catalog/:sku\" method=\"GET\">",
+    "        <service class=\"Acme\\TwinDiscovery\\Api\\CatalogInterface\" method=\"get\"/>",
+    "        <resources>",
+    "            <resource ref=\"anonymous\"/>",
+    "        </resources>",
+    "    </route>",
+    "    <route url=\"/V1/acme/catalog\" method=\"POST\">",
+    "        <service class=\"Acme\\External\\UnknownService\" method=\"save\"/>",
+    "    </route>",
+    "</routes>"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinFixture/Api/OrderServiceInterface.php",
+   "lines": [
+    "<?php",
+    "namespace Acme\\TwinFixture\\Api;",
+    "interface OrderServiceInterface",
+    "{",
+    "    public function get(string $id): array;",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinFixture/Model/OrderLabelTrait.php",
+   "lines": [
+    "<?php",
+    "namespace Acme\\TwinFixture\\Model;",
+    "trait OrderLabelTrait",
+    "{",
+    "    public function label(array $order): string { return $order['label']; }",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinFixture/Model/OrderRepository.php",
+   "lines": [
+    "<?php",
+    "namespace Acme\\TwinFixture\\Model;",
+    "final class OrderRepository",
+    "{",
+    "    public function find(string $id): array",
+    "    {",
+    "        return ['id' => $id, 'label' => 'Synthetic order'];",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinFixture/Model/OrderService.php",
+   "lines": [
+    "<?php",
+    "namespace Acme\\TwinFixture\\Model;",
+    "use Acme\\TwinFixture\\Api\\OrderServiceInterface;",
+    "use Magento\\Framework\\Event\\ManagerInterface;",
+    "final class OrderService implements OrderServiceInterface",
+    "{",
+    "    use OrderLabelTrait;",
+    "    public function __construct(private OrderRepository $repository, private ManagerInterface $events) {}",
+    "    public function get(string $id): array",
+    "    {",
+    "        $order = $this->repository->find($id);",
+    "        $this->events->dispatch('acme_order_submitted', ['order' => $order]);",
+    "        return $order;",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinFixture/Model/Resolver/Order.php",
+   "lines": [
+    "<?php",
+    "namespace Acme\\TwinFixture\\Model\\Resolver;",
+    "use Acme\\TwinFixture\\Api\\OrderServiceInterface;",
+    "use Magento\\Framework\\GraphQl\\Config\\Element\\Field;",
+    "use Magento\\Framework\\GraphQl\\Query\\ResolverInterface;",
+    "use Magento\\Framework\\GraphQl\\Schema\\Type\\ResolveInfo;",
+    "final class Order implements ResolverInterface",
+    "{",
+    "    public function __construct(private OrderServiceInterface $service) {}",
+    "    public function resolve(Field $field, $context, ResolveInfo $info, array $value = null, array $args = null): array",
+    "    {",
+    "        return $this->service->get($args['id']);",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinFixture/Observer/OrderSubmitted.php",
+   "lines": [
+    "<?php",
+    "namespace Acme\\TwinFixture\\Observer;",
+    "use Magento\\Framework\\Event\\Observer;",
+    "use Magento\\Framework\\Event\\ObserverInterface;",
+    "final class OrderSubmitted implements ObserverInterface",
+    "{",
+    "    public function execute(Observer $observer): void",
+    "    {",
+    "        $order = $observer->getData('order');",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinFixture/Plugin/OrderPlugin.php",
+   "lines": [
+    "<?php",
+    "namespace Acme\\TwinFixture\\Plugin;",
+    "use Acme\\TwinFixture\\Model\\OrderService;",
+    "final class OrderPlugin",
+    "{",
+    "    public function aroundGet(OrderService $subject, callable $proceed, string $id): array",
+    "    {",
+    "        return $proceed($id);",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinFixture/etc/di.xml",
+   "lines": [
+    "<?xml version=\"1.0\"?>",
+    "<config xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"urn:magento:framework:ObjectManager/etc/config.xsd\">",
+    "  <preference for=\"Acme\\TwinFixture\\Api\\OrderServiceInterface\" type=\"Acme\\TwinFixture\\Model\\OrderService\"/>",
+    "  <type name=\"Acme\\TwinFixture\\Model\\OrderService\"><plugin name=\"acme_order_plugin\" type=\"Acme\\TwinFixture\\Plugin\\OrderPlugin\"/></type>",
+    "</config>"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinFixture/etc/events.xml",
+   "lines": [
+    "<?xml version=\"1.0\"?>",
+    "<config xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"urn:magento:framework:Event/etc/events.xsd\"><event name=\"acme_order_submitted\"><observer name=\"acme_order_observer\" instance=\"Acme\\TwinFixture\\Observer\\OrderSubmitted\"/></event></config>"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinFixture/etc/module.xml",
+   "lines": [
+    "<?xml version=\"1.0\"?>",
+    "<config xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"urn:magento:framework:Module/etc/module.xsd\"><module name=\"Acme_TwinFixture\"/></config>"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinFixture/etc/schema.graphqls",
+   "lines": [
+    "# Original Acme fixture, not extracted from a customer.",
+    "directive @resolver(class: String!) on FIELD_DEFINITION",
+    "type Query {",
+    "  order(id: ID!): Order @resolver(class: \"Acme\\\\TwinFixture\\\\Model\\\\Resolver\\\\Order\")",
+    "}",
+    "type Mutation {",
+    "  submitOrder(id: ID!): Order @resolver(class: \"Acme\\\\TwinFixture\\\\Model\\\\Resolver\\\\Order\")",
+    "}",
+    "type Order { id: ID!, label: String! }"
+   ]
+  },
+  {
+   "path": "magento/app/code/Acme/TwinFixture/etc/webapi.xml",
+   "lines": [
+    "<?xml version=\"1.0\"?>",
+    "<routes xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"urn:magento:module:Magento_Webapi:etc/webapi.xsd\"><route url=\"/V1/acme/orders/:id\" method=\"GET\"><service class=\"Acme\\TwinFixture\\Api\\OrderServiceInterface\" method=\"get\"/><resources><resource ref=\"anonymous\"/></resources></route></routes>"
+   ]
+  },
+  {
+   "path": "pwa/src/operations/catalog.graphql",
+   "lines": [
+    "query AcmeCatalogQuery($sku: String!) {",
+    "  acmeCatalog(sku: $sku) {",
+    "    sku",
+    "    name",
+    "    ...CatalogItemFields",
+    "  }",
+    "}"
+   ]
+  },
+  {
+   "path": "pwa/src/operations/catalogFragment.graphql",
+   "lines": [
+    "fragment CatalogItemFields on AcmeCatalog {",
+    "  items {",
+    "    ...CatalogItemDetail",
+    "  }",
+    "}",
+    "",
+    "fragment CatalogItemDetail on AcmeCatalogItem {",
+    "  id",
+    "  label",
+    "}"
+   ]
+  },
+  {
+   "path": "pwa/src/operations/order.graphql",
+   "lines": [
+    "query AcmeOrder($id: ID!) {",
+    "  order(id: $id) { ...AcmeOrderFields }",
+    "}",
+    "mutation AcmeSubmitOrder($id: ID!) {",
+    "  submitOrder(id: $id) { id label }",
+    "}"
+   ]
+  },
+  {
+   "path": "pwa/src/operations/orderFragment.graphql",
+   "lines": [
+    "fragment AcmeOrderFields on Order { id label }"
+   ]
+  },
+  {
+   "path": "pwa/src/operations/unknown.graphql",
+   "lines": [
+    "query AcmeUnknownQuery($id: ID!) {",
+    "  notInTheTree(id: $id) {",
+    "    id",
+    "  }",
+    "}"
+   ]
+  },
+  {
+   "path": "pwa/src/talons/acmeThing.gql.js",
+   "lines": [
+    "import { gql } from '@apollo/client';",
+    "import { AcmeThingFields } from './acmeThingFragment.gql';",
+    "",
+    "export const ACME_THING_QUERY = gql`",
+    "    query AcmeThingQuery($sku: String!) {",
+    "        acmeCatalog(sku: $sku) {",
+    "            sku",
+    "            name",
+    "            ...AcmeThingFields",
+    "        }",
+    "    }",
+    "`;",
+    "",
+    "export const ACME_THING_DETAIL = gql`",
+    "    fragment AcmeThingFields on AcmeCatalogItem {",
+    "        id",
+    "        label",
+    "    }",
+    "`;"
+   ]
+  }
+ ]
+}
