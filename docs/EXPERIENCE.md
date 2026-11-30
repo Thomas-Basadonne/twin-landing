@@ -57,7 +57,7 @@ src/lib/graph.ts             Twin payload projection and the potential-impact po
 
 ## Quality and resilience
 
-- Tiers come from `recommendedQuality`: high (DPR ≤ 2, MSAA 4, bloom), balanced (DPR ≤ 1.5, MSAA 2) and constrained (DPR ≤ 1.75, no composer). A sticky downgrade lowers the pixel ratio after sustained slow frames and never upgrades automatically.
+- Tiers come from `recommendedQuality`: high (DPR ≤ 2, MSAA 4, bloom), balanced (DPR ≤ 1.5, MSAA 2) and constrained (DPR ≤ 1.75, no composer). A CPU rasterizer behind WebGL (SwiftShader, llvmpipe, Microsoft Basic Render Driver, read from the renderer string) always gets the constrained tier. A sticky downgrade lowers the pixel ratio after sustained slow frames and never upgrades automatically.
 - The render loop stops when the scene is scrolled past or the tab is hidden. Overlay label loops run only while their label is shown.
 - If WebGL2 is unavailable, the context is lost or the stage fails to build, `data-scene="fallback"` shows stills of the real scene from `public/stills/`. The copy and the inspector keep working.
 - Reduced motion: no smooth scroll, no camera damping, no drift and no relation pulses; CSS transitions are zeroed. Scroll position still drives every state.

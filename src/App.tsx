@@ -6,18 +6,26 @@ import { LangSwitch } from './components/LangSwitch';
 import { Mark } from './components/Mark';
 import type { ChapterId, Copy } from './content';
 import { useLang } from './i18n';
-import { recommendedQuality } from './scene/quality';
+import { isSoftwareRenderer, recommendedQuality } from './scene/quality';
 import { declaredAt, displayName, STORY, type World } from './scene/twin/model';
 import type { TwinStage } from './scene/twin/TwinStage';
 import { getWorld, specimen } from './world';
 
 type Status = 'loading' | 'ready' | 'fallback';
 
-function webglAvailable(): boolean {
+/** Whether WebGL2 exists and, if so, whether a CPU rasterizer is behind it. */
+function probeWebGL(): { available: boolean; software: boolean } {
   try {
-    return document.createElement('canvas').getContext('webgl2') !== null;
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return { available: false, software: false };
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = String(
+      gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '',
+    );
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return { available: true, software: isSoftwareRenderer(renderer) };
   } catch {
-    return false;
+    return { available: false, software: false };
   }
 }
 
@@ -188,7 +196,8 @@ export function App() {
     const canvas = canvasRef.current;
     const labels = labelsRef.current;
     if (!canvas || !labels) return;
-    if (!webglAvailable()) {
+    const webgl = probeWebGL();
+    if (!webgl.available) {
       setStatus('fallback');
       return;
     }
@@ -202,6 +211,7 @@ export function App() {
       saveData: nav.connection?.saveData,
       deviceMemory: nav.deviceMemory,
       hardwareConcurrency: nav.hardwareConcurrency,
+      software: webgl.software,
     });
     document.documentElement.dataset.quality = quality;
     import('./scene/twin/TwinStage')

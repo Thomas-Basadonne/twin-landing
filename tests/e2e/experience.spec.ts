@@ -78,6 +78,8 @@ test('the scene renders when WebGL2 exists, and the page says which path it took
     () => document.createElement('canvas').getContext('webgl2') !== null,
   );
   await expect(page.locator('html')).toHaveAttribute('data-scene', webgl2 ? 'ready' : 'fallback');
+  // This suite forces SwiftShader: a CPU rasterizer must get the constrained tier.
+  if (webgl2) await expect(page.locator('html')).toHaveAttribute('data-quality', 'constrained');
 });
 
 test('explore opens on Catalog, then search, selection and impact work', async ({ page }) => {
