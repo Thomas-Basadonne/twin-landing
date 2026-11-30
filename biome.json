@@ -1,16 +1,12 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
   "files": {
-    "includes": [
-      "**",
-      "!dist",
-      "!coverage",
-      "!playwright-report",
-      "!test-results",
-      "!.taste-skill",
-      "!data",
-      "!src/data"
-    ]
+    "includes": ["**", "!data", "!src/data"]
   },
   "formatter": {
     "enabled": true,
