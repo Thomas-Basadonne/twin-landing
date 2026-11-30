@@ -32,6 +32,9 @@ for (const viewport of viewports) {
   test(`walks the whole story at ${viewport.width}px without overflow or errors`, async ({
     page,
   }) => {
+    // CI renders WebGL on the CPU (SwiftShader); a full-HD walk with screenshots needs more time
+    // there than on a GPU. This test checks layout and errors, not frame time.
+    test.setTimeout(process.env.CI ? 300_000 : 120_000);
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => {
