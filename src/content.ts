@@ -126,7 +126,7 @@ const en: Copy = {
   meta: {
     title: 'Twin — your codebase has a twin',
     description:
-      'Twin is local code intelligence: it reads source code statically and rebuilds the structure underneath — directed relations, potential impact and explicit unknowns, each pinned to a file and line. First stack: Magento 2 and Adobe Commerce.',
+      'Twin is local code intelligence. Ask it how part of a project works and it answers in plain words, pointing to the file and line behind every link, with no LLM involved. First stack: Magento 2 and Adobe Commerce; next, more stacks and the whole team.',
   },
   nav: {
     skip: 'Skip to content',
@@ -140,13 +140,13 @@ const en: Copy = {
       ['#explore', 'Explore'],
       ['#limits', 'Limits'],
     ],
-    status: 'v0.8.0 · internal tool',
+    status: 'v0.9.0 · internal tool',
     language: 'Language',
   },
   hero: {
     eyebrow: 'Twin · local code intelligence',
     title: ['Your codebase', 'has a', 'twin.'],
-    lede: 'Twin reads source code without running a line of it, then rebuilds the structure underneath: what declares what, what depends on what, and what it cannot resolve. Every relation stays pinned to the file and line that declares it.',
+    lede: 'Ask it how part of your project works, and Twin answers in plain words, pointing to the file and line behind every link. It gets there by reading the source without running a line of it: what declares what, what depends on what, and what it cannot resolve.',
     stack: 'First stack: Magento 2 and Adobe Commerce',
     primary: 'Explore the twin',
     secondary: 'See how it reads',
@@ -269,7 +269,8 @@ const en: Copy = {
     steps: [
       {
         name: 'Repository',
-        detail: 'PHP, Magento XML, GraphQL SDL and static PWA documents, mounted read-only.',
+        detail:
+          'PHP, Magento XML, GraphQL SDL and static PWA documents mounted read-only, plus Jira tickets if you connect them.',
       },
       {
         name: 'Static scanners',
@@ -285,9 +286,9 @@ const en: Copy = {
         detail: 'An atomic Neo4j import with explicit external stubs and no hidden runtime claims.',
       },
       {
-        name: 'Explorer and MCP',
+        name: 'Explorer, Assistant and MCP',
         detail:
-          'Search, maps, Explain, potential Impact and bounded read-only tools for local agents.',
+          'Search, maps, Explain, potential Impact, questions in plain words and read-only tools for local AI agents.',
       },
     ],
     contract: [
@@ -297,25 +298,33 @@ const en: Copy = {
   },
   scope: {
     kicker: 'Scope',
-    title: 'One engine. A scanner per stack.',
+    title: 'One map. A scanner per stack, a plugin per tool.',
     today: {
       label: 'Available today',
       title: 'Magento 2 and Adobe Commerce',
-      body: 'PHP, dependency-injection and event XML, REST routes, GraphQL schemas and PWA operations, read statically and joined into one graph.',
+      body: 'PHP, dependency-injection and event XML, REST routes, GraphQL schemas and PWA operations, read statically and joined into one graph. Jira tickets link to the code with the evidence for each link, and AI assistants read the same graph over MCP.',
     },
     nextLabel: 'Direction, not a release',
     next: [
       {
-        title: 'Any stack',
-        body: 'Each new technology needs its own scanner, not a new product. A scanner per stack, built with the team that knows it.',
+        title: 'More stacks',
+        body: 'Salesforce Commerce Cloud, Adobe Experience Manager and Drupal, each read by its own scanner into the same map, built with the team that knows the stack.',
+      },
+      {
+        title: 'Team tools as plugins',
+        body: 'Jira is connected today. Confluence and SharePoint would link specifications and documents to the code they describe.',
+      },
+      {
+        title: 'The whole team',
+        body: 'Functional analysts and PMs could find out how a feature works on their own, without waiting for a developer.',
+      },
+      {
+        title: 'Release history',
+        body: 'Comparing scans would show what changed between releases and which tickets asked for it.',
       },
       {
         title: 'Every project, one place',
         body: 'All of a company’s projects from one entry point, each kept separate.',
-      },
-      {
-        title: 'A shared map',
-        body: 'Knowledge that outlives teams, for people and for the AI assistants they work with.',
       },
     ],
   },
@@ -333,13 +342,13 @@ const en: Copy = {
       },
       {
         title: 'One stack today',
-        body: 'Magento 2 and Adobe Commerce are the only scanner today. Other stacks, cross-repository analysis, release diffs and LLM answers are not current capabilities.',
+        body: 'Magento 2 and Adobe Commerce are the only scanner today, and the Assistant answers in Italian. Other stacks, cross-repository analysis, release diffs and LLM answers are not current capabilities.',
       },
     ],
   },
   close: {
     title: 'Read the system through its relations.',
-    body: 'Twin is an internal tool. It runs locally on macOS against a read-only copy of your repository. There is no hosted workspace and no public download on this page.',
+    body: 'Twin is an internal tool. It runs locally on macOS against a read-only copy of your repository, with no LLM anywhere. There is no hosted workspace and no public download on this page.',
     cta: 'Back to the twin',
     specimen: (files) =>
       `Specimen: ${files} synthetic fixture files scanned by Twin v0.8.0 · graph`,
@@ -350,7 +359,7 @@ const it: Copy = {
   meta: {
     title: 'Twin — il tuo codice ha un twin',
     description:
-      'Twin è code intelligence locale: legge il codice sorgente in modo statico e ricostruisce la struttura sottostante — relazioni orientate, impatto potenziale e incognite esplicite, ciascuna ancorata a file e riga. Primo stack: Magento 2 e Adobe Commerce.',
+      'Twin è code intelligence locale. Gli chiedi come funziona una parte del progetto e risponde in parole semplici, indicando file e riga di ogni collegamento, senza nessun LLM. Primo stack: Magento 2 e Adobe Commerce; poi altri stack e tutto il team.',
   },
   nav: {
     skip: 'Vai al contenuto',
@@ -364,13 +373,13 @@ const it: Copy = {
       ['#explore', 'Esplora'],
       ['#limits', 'Limiti'],
     ],
-    status: 'v0.8.0 · strumento interno',
+    status: 'v0.9.0 · strumento interno',
     language: 'Lingua',
   },
   hero: {
     eyebrow: 'Twin · code intelligence locale',
     title: ['Il tuo codice', 'ha un', 'twin.'],
-    lede: 'Twin legge il codice sorgente senza eseguirne una riga, poi ricostruisce la struttura sottostante: cosa dichiara cosa, cosa dipende da cosa e cosa non riesce a risolvere. Ogni relazione resta ancorata al file e alla riga che la dichiara.',
+    lede: 'Chiedigli come funziona una parte del progetto: Twin risponde in parole semplici, indicando file e riga di ogni collegamento. Ci arriva leggendo il codice senza eseguirne una riga: cosa dichiara cosa, cosa dipende da cosa e cosa non riesce a risolvere.',
     stack: 'Primo stack: Magento 2 e Adobe Commerce',
     primary: 'Esplora il twin',
     secondary: 'Guarda come legge',
@@ -493,7 +502,8 @@ const it: Copy = {
     steps: [
       {
         name: 'Repository',
-        detail: 'PHP, XML Magento, GraphQL SDL e documenti PWA statici, montati in sola lettura.',
+        detail:
+          'PHP, XML Magento, GraphQL SDL e documenti PWA statici montati in sola lettura, più i ticket Jira se li colleghi.',
       },
       {
         name: 'Scanner statici',
@@ -510,9 +520,9 @@ const it: Copy = {
           'Import atomico in Neo4j, con stub esterni espliciti e nessuna affermazione runtime nascosta.',
       },
       {
-        name: 'Explorer e MCP',
+        name: 'Explorer, Assistente e MCP',
         detail:
-          'Ricerca, mappe, Spiega, Impatto potenziale e strumenti limitati in sola lettura per agenti locali.',
+          'Ricerca, mappe, Spiega, Impatto potenziale, domande in parole semplici e strumenti in sola lettura per agenti AI locali.',
       },
     ],
     contract: [
@@ -522,25 +532,33 @@ const it: Copy = {
   },
   scope: {
     kicker: 'Perimetro',
-    title: 'Un motore. Uno scanner per stack.',
+    title: 'Una mappa. Uno scanner per stack, un plugin per strumento.',
     today: {
       label: 'Disponibile oggi',
       title: 'Magento 2 e Adobe Commerce',
-      body: 'PHP, XML di dependency injection ed eventi, route REST, schemi GraphQL e operazioni PWA, letti staticamente e uniti in un unico grafo.',
+      body: 'PHP, XML di dependency injection ed eventi, route REST, schemi GraphQL e operazioni PWA, letti staticamente e uniti in un unico grafo. I ticket Jira si collegano al codice con la prova di ogni collegamento, e gli assistenti AI leggono lo stesso grafo via MCP.',
     },
     nextLabel: 'Direzione, non un rilascio',
     next: [
       {
-        title: 'Qualsiasi stack',
-        body: 'Ogni nuova tecnologia richiede un suo scanner, non un nuovo prodotto. Uno scanner per stack, costruito con il team che lo conosce.',
+        title: 'Altri stack',
+        body: 'Salesforce Commerce Cloud, Adobe Experience Manager e Drupal, ciascuno letto dal proprio scanner nella stessa mappa, costruito con il team che conosce lo stack.',
+      },
+      {
+        title: 'Strumenti del team come plugin',
+        body: 'Jira è già collegato. Con Confluence e SharePoint anche specifiche e documenti rimanderebbero al codice che descrivono.',
+      },
+      {
+        title: 'Tutto il team',
+        body: 'Analisti funzionali e PM potrebbero capire da soli come funziona una feature, senza aspettare uno sviluppatore.',
+      },
+      {
+        title: 'Storico dei rilasci',
+        body: 'Confrontando le scansioni si vedrebbe cosa è cambiato tra un rilascio e l’altro e quali ticket l’hanno richiesto.',
       },
       {
         title: 'Tutti i progetti, un solo posto',
         body: 'I progetti dell’azienda da un unico accesso, ciascuno separato.',
-      },
-      {
-        title: 'Una mappa condivisa',
-        body: 'Conoscenza che resta oltre i team, per le persone e per gli assistenti AI con cui lavorano.',
       },
     ],
   },
@@ -558,13 +576,13 @@ const it: Copy = {
       },
       {
         title: 'Un solo stack, oggi',
-        body: 'Oggi l’unico scanner è per Magento 2 e Adobe Commerce. Altri stack, analisi tra repository, diff tra release e risposte LLM non sono capacità attuali.',
+        body: 'Oggi l’unico scanner è per Magento 2 e Adobe Commerce, e l’Assistente risponde in italiano. Altri stack, analisi tra repository, diff tra release e risposte LLM non sono capacità attuali.',
       },
     ],
   },
   close: {
     title: 'Leggi il sistema attraverso le sue relazioni.',
-    body: 'Twin è uno strumento interno. Gira in locale su macOS, su una copia in sola lettura del tuo repository. Non c’è un workspace ospitato né un download pubblico in questa pagina.',
+    body: 'Twin è uno strumento interno. Gira in locale su macOS, su una copia in sola lettura del tuo repository, senza nessun LLM. Non c’è un workspace ospitato né un download pubblico in questa pagina.',
     cta: 'Torna al twin',
     specimen: (files) =>
       `Campione: ${files} file di fixture sintetiche scansionati da Twin v0.8.0 · grafo`,

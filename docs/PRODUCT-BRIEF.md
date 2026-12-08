@@ -14,9 +14,9 @@ Twin reconstructs a navigable, evidence-backed model from the repository itself.
 
 ## Source and maturity boundary
 
-The product source reviewed for this site is the private Twin repository at released `main` commit `8e105d02e7044dce4130e27502fd7f40a6d3406a` (`v0.8.0`). Primary sources: `README.md`, `IDEA.md`, `docs/ARCHITECTURE.md`, `docs/KNOWLEDGE-MODEL.md`, `docs/DECISIONS.md`, `docs/UI.md` and `docs/SCANNER-RUN.md`.
+The product source reviewed for this site's copy is the private Twin repository at released `main` commit `6f7ff78a48e433e3483c19ca300dca026db2b5dd` (`v0.9.0`), which adds Jira context to the `v0.8.0` feature set. Primary sources: `README.md`, `IDEA.md`, `docs/ARCHITECTURE.md`, `docs/KNOWLEDGE-MODEL.md`, `docs/DECISIONS.md`, `docs/UI.md`, `docs/JIRA.md`, `docs/MCP.md`, `docs/SCANNER-RUN.md` and `assistant-ui/README.md`.
 
-`origin/develop` was at `5ac3481aabcaa751aeac7d3402d9802a57af6217` during discovery. It contains later work including Jira context and Leiden clustering. Those changes are not presented as released product capabilities on this site.
+The interactive specimen is still the real `v0.8.0` scan described below; the scanner output it shows did not change in `v0.9.0`, so its provenance label stays `v0.8.0`.
 
 Twin is currently an internal tool, driven through a guided macOS/Docker flow. The product UI and Assistant are Italian. This public site uses English for a broader technical audience, but does not imply public product availability, hosted access, a demo account or open-source licensing.
 
@@ -31,6 +31,8 @@ Twin is currently an internal tool, driven through a guided macOS/Docker flow. T
 - Explorer search, global graph overview, grouping, symbol inspection, local multigraph navigation and evidence.
 - Deterministic Explain and potential Impact readings from graph queries and typed policies; no LLM.
 - A local, read-only MCP stdio server exposing bounded graph-reading tools.
+- An Assistant that takes questions in plain Italian ("come funziona …", "cosa succede se modifico …"), recognises the intent with rules, not a model, and narrates the graph's answer with its evidence.
+- Optional Jira context: tickets read through a private token, linked to the code with an evidence and a strength for each link, shown in the Explorer and the Assistant. Jira is not exposed over MCP.
 - Read-only target mounts, an offline scanner container, loopback-only host bindings and private instance data.
 
 ## What the graph means
@@ -65,16 +67,16 @@ GitNexus/Akon and Grappl are useful comparison points, but their broader or diff
 The neutral product brief and deck (private presentation sources kept in the Twin repository's local, untracked presentation folder) define the product's public voice. The site adopts their positioning, not their files: no deck asset, screenshot or illustrative ticket is copied here.
 
 - **Core promise:** "Know the code before you change it." Every answer points back to the exact file and line it came from.
-- **Scope:** "Available today for Magento / Adobe Commerce. Next: any stack, every project." On the site this becomes the hero line _First stack: Magento 2 and Adobe Commerce_ and the **Scope** section, _One engine. A scanner per stack._, where the "next" items are labelled _Direction, not a release_.
-- **Expansion model:** "Each new technology needs its own scanner, not a new product. A scanner per stack, built with the team that knows it." Followed by "Every project, one place" and "A shared asset ... for people and AI assistants".
+- **Ask, then verify:** the brief's opening, "How does it work? Ask Twin.", becomes the first sentence of the hero lede. The headline _Your codebase has a twin._ stays as the site's own line.
+- **Scope:** "Available today for Magento / Adobe Commerce, with Jira tickets linked to the code and AI assistants over MCP." On the site this is the hero line _First stack: Magento 2 and Adobe Commerce_ and the **Scope** section, _One map. A scanner per stack, a plugin per tool._, where the "next" items are labelled _Direction, not a release_.
+- **Direction:** more stacks (Salesforce Commerce Cloud, Adobe Experience Manager, Drupal), team tools as plugins (Confluence, SharePoint), the whole team including functional analysts and PMs, release history, every project in one place. The named stacks are platforms the delivery teams already work on; none is presented as available.
 - **Method:** "Start with a question. Follow the relationships. Verify at the source." The landing's chapters follow the same order: read, relate, trace and verify.
 - **Trust:** runs locally, no AI in the engine, shows its sources, honest about limits. These match the released implementation.
 
 Not adopted, and why:
 
-- **Ticket → code (Jira):** listed in the brief, but Jira context is on `develop`, not in released `v0.8.0`. It stays off the site until released.
 - **Pilot metrics:** the brief proposes a measured pilot with no promised figure. The site makes no productivity claim.
-- **Deck narrative:** the deck's question-led story, _Where does the delivery estimate come from?_, is a strong candidate for a future chapter. It would need a synthetic fixture that contains that feature. The current specimen does not, so the site does not stage it.
+- **Deck narrative:** the brief's worked example, _How does deliveryEstimate work?_, is a strong candidate for a future chapter. It would need a synthetic fixture that contains that feature. The current specimen does not, so the site does not stage it.
 
 ## Long-term vision, clearly not current product
 
